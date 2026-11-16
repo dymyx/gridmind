@@ -4,6 +4,7 @@ import { IRace } from '../../types/api.types';
 
 import dayjs from 'dayjs';
 import duration from 'dayjs/plugin/duration';
+import { PredictMode } from '../../types/base.types';
 dayjs.extend(duration);
 
 @Component({
@@ -14,7 +15,7 @@ dayjs.extend(duration);
 })
 export class UpcomingRaceComponent implements OnChanges {
   @Input() upcomingRace: IRace | null = null;
-  @Input() typeViewPrediction: 'create' | 'view' = 'create';
+  @Input() typeViewPrediction: PredictMode = 'create';
   @Output() setPrediction = new EventEmitter<void>();
 
   public countdown$?: Observable<any>;

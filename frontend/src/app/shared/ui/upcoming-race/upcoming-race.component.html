@@ -22,7 +22,9 @@
           </p>
           <h2 class="content__name">{{ upcomingRace.raceName }}</h2>
           <div class="content__actions">
-            <button class="btn btn--primary" (click)="setPrediction.emit()">{{typeViewPrediction === 'create' ? 'Set prediction' : 'View prediction'}}</button>
+            <button class="btn btn--primary" (click)="setPrediction.emit()">
+              {{ { create: 'Set prediction', update: 'Edit prediction', view: 'View prediction' }[typeViewPrediction] }}
+            </button>
           </div>
         </div>
 

@@ -3,6 +3,7 @@ import { Component, Inject } from '@angular/core'
 import { FormGroup } from '@angular/forms'
 import { FormlyFieldConfig } from '@ngx-formly/core'
 import { IDriver } from '../../types/api.types'
+import { PredictMode } from '../../types/base.types';
 
 const POSITIONS = 3;
 
@@ -17,11 +18,11 @@ const POSITIONS = 3;
         <button class="btn btn--ghost" (click)="dialogRef.close()">Cancel</button>
         <button
           class="btn btn--primary"
-          *ngIf="type === 'create'"
+          *ngIf="type !== 'view'"
           [disabled]="form.invalid"
           (click)="save()"
         >
-          Save
+          {{ type === 'create' ? 'Save' : 'Update' }}
         </button>
       </div>
     </div>
@@ -44,7 +45,7 @@ export class PredictDialogComponent {
   public form = new FormGroup({});
   public model: Record<string, string> = {};
   public fields: FormlyFieldConfig[];
-  public type = '';
+  public type: PredictMode = 'create';
 
   constructor(
     public dialogRef: DialogRef<any>,
@@ -52,7 +53,7 @@ export class PredictDialogComponent {
     public data: {
       raceId: string;
       drivers: IDriver[];
-      type: 'create' | 'view';
+      type: PredictMode;
       values?: [];
     },
   ) {

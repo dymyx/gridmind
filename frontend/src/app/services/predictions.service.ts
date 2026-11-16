@@ -22,11 +22,13 @@ export class PredictionsService {
   }
 
   /**
-   * Создание предикта
+   * Сохранение предикта
    * @param data - данные для предикта
    */
-  public setPrediction(data: any): Observable<any> {
-    return this.http.post<any>(`${environment.api_url}/predictions/create`, data);
+  public setPrediction(data: any, method: 'create' | 'update'): Observable<any> {
+    const url = `${environment.api_url}/predictions/${method}`;
+
+    return method === 'update' ? this.http.put<any>(url, data) : this.http.post<any>(url, data);
   }
 
   /**

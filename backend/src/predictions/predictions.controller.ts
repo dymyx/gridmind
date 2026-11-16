@@ -1,14 +1,17 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseIntPipe,
   Post,
+  Put,
   Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { AdminGuard } from '../auth/admin.guard.js';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { CreatePredictionDto } from './predictions.dto.js';
 import { PredictionsService } from './predictions.service.js';
@@ -44,7 +47,7 @@ export class PredictionsController {
     @Query('race_id') race_id: string,
     @Req() req: { user: { sub: string } },
   ) {
-    return this.predictionsService.getCanPredict(race_id, req.user.sub);
+    return this.predictionsService.getCanPredict(race_id);
   }
 
   @Post('create')
@@ -52,6 +55,23 @@ export class PredictionsController {
     @Body() dto: CreatePredictionDto,
     @Req() req: { user: { sub: string } },
   ) {
-    return this.predictionsService.createPredict(req.user.sub, dto);
+    return this.predictionsService.savePredict(req.user.sub, dto, 'create');
+  }
+
+  @Put('update')
+  updatePrediction(
+    @Body() dto: CreatePredictionDto,
+    @Req() req: { user: { sub: string } },
+  ) {
+    return this.predictionsService.savePredict(req.user.sub, dto, 'update');
+  }
+
+  @Delete('delete/:id')
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  deletePrediction(
+    @Param('id') predictionId: string,
+    @Req() req: { user: { sub: string } },
+  ) {
+    return this.predictionsService.deletePredict(predictionId, req.user.sub);
   }
 }

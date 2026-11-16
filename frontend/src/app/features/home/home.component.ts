@@ -15,6 +15,7 @@ import {
   IUserPrediction,
   IUsersGlobalStanding,
 } from '../../shared/types/api.types';
+import { PredictMode } from '../../shared/types/base.types';
 import { IDriverRow, ITeamRow, IUserRow } from '../../shared/types/table.types';
 import tableConfig from './table.config.json';
 
@@ -29,7 +30,7 @@ type StandingMode = 'drivers' | 'teams' | 'players';
 export class HomeComponent implements OnInit {
   private columnsConfig = tableConfig as Record<StandingMode, ColDef[]>;
   public loading: boolean = false;
-  public canPredict: boolean = true;
+  public predictMode: PredictMode = 'create';
 
   public upcomingRace: IRace | null = null;
   public lastRace: IRaceResult | null = null;
@@ -75,17 +76,21 @@ export class HomeComponent implements OnInit {
           ),
         ),
 
-      race: this.racesService
-        .getUpcomingRace()
-        .pipe(
-          switchMap((upcomingRace) =>
-            upcomingRace
-              ? this.predictionsService
-                  .canPredict(upcomingRace.id)
-                  .pipe(map((canPredict) => ({ upcomingRace, canPredict })))
-              : of({ upcomingRace: null, canPredict: false }),
-          ),
+      race: this.racesService.getUpcomingRace().pipe(
+        switchMap((upcomingRace) =>
+          upcomingRace
+            ? forkJoin({
+                open: this.predictionsService.canPredict(upcomingRace.id),
+                prediction: this.predictionsService.getUserPredictionByRace(upcomingRace.id),
+              }).pipe(
+                map(({ open, prediction }) => ({
+                  upcomingRace,
+                  predictMode: !open ? 'view' : prediction ? 'update' : ('create' as PredictMode),
+                })),
+              )
+            : of({ upcomingRace: null, predictMode: 'view' as PredictMode }),
         ),
+      ),
     })
       .pipe(finalize(() => (this.loading = false)))
       .subscribe(({ drivers, teams, global, lastData, race }) => {
@@ -102,7 +107,7 @@ export class HomeComponent implements OnInit {
           : null;
         this.lastPrediction = lastData.lastPrediction;
         this.upcomingRace = race.upcomingRace;
-        this.canPredict = race.canPredict;
+        this.predictMode = race.predictMode;
 
         this.tableData =
           this.mode === 'drivers' ? this.drivers : this.mode === 'teams' ? this.teams : this.global;
@@ -147,10 +152,10 @@ export class HomeComponent implements OnInit {
   }
 
   private buildDialogData(race: IRace): Observable<any> {
-    const base = { raceId: race.id, drivers: this.driversLists };
+    const base = { raceId: race.id, drivers: this.driversLists, type: this.predictMode };
 
-    if (this.canPredict) {
-      return of({ ...base, type: 'create' });
+    if (this.predictMode === 'create') {
+      return of(base);
     }
 
     return this.predictionsService.getUserPredictionByRace(race.id).pipe(
@@ -158,7 +163,6 @@ export class HomeComponent implements OnInit {
         prediction
           ? of({
               ...base,
-              type: 'view' as const,
               values: Object.fromEntries(
                 prediction.results?.map((r) => [`p${r.predicted_position}`, r.driver_id]) ?? [],
               ),
@@ -171,12 +175,14 @@ export class HomeComponent implements OnInit {
   public openPredict() {
     if (!this.upcomingRace) return;
 
+    const method = this.predictMode as 'create' | 'update';
+
     this.buildDialogData(this.upcomingRace)
       .pipe(
         switchMap((data) => this.dialog.open(PredictDialogComponent, { data }).closed),
         filter(Boolean), // в режиме view диалог закрывается без результата
-        switchMap((result) => this.predictionsService.setPrediction(result)),
+        switchMap((result) => this.predictionsService.setPrediction(result, method)),
       )
-      .subscribe(() => (this.canPredict = false));
+      .subscribe(() => (this.predictMode = 'update'));
   }
 }
