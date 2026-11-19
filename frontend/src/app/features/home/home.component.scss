@@ -9,6 +9,14 @@
   padding: 2rem 1.5rem;
 }
 
+.title {
+  margin: 0 0 16px;
+  font-family: var(--font-headline);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-tertiary);
+}
+
 .link {
   display: inline-flex;
   align-items: center;

@@ -1,11 +1,11 @@
 <app-loader *ngIf="loading" />
 
-<h3>Upcoming Race</h3>
+<h3 class="title">Upcoming Race</h3>
 <app-upcoming-race [upcomingRace]="upcomingRace" (setPrediction)="openPredict()" [typeViewPrediction]="predictMode"/>
 
 <div *ngIf="lastRace">
   <!-- TODO: add no-data-template output -->
-  <h3>Last Race</h3>
+  <h3 class="title">Last Race</h3>
   <div class="dashboard">
     <div class="dashboard__header">
       <div>
@@ -44,7 +44,7 @@
 </div>
 
 <div class="standings">
-  <h3>Standings</h3>
+  <h3 class="title">Standings</h3>
   <div class="filter">
     <div class="segmented" [attr.data-active]="mode" role="tablist">
       <button
