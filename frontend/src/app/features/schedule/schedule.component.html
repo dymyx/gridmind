@@ -19,15 +19,31 @@
       (click)="onRaceClick(race.id)"
     >
       <div class="body">
-        <div class="race__info">Round {{ race.round }} - {{ race.raceDate | date: 'dd MMM' }}</div>
+        <div class="race__info">
+          <div class="race__meta">
+            <span class="race__round">Round {{ race.round }}</span>
+            <span class="race__date">{{ race.raceDate | date: 'dd MMM' }}</span>
+          </div>
+          <div class="race__predict" *ngIf="race.have_predict">
+            Predicted
+          </div>
+        </div>
         <div class="race__name">{{ race.raceName }}</div>
       </div>
-      <div class="footer">
+      <div class="footer" *ngIf="race.status === 'finished'; else upcoming">
         <span *ngIf="race.winner"
           >Winner: {{ `${race.winner.first_name} ${race.winner.last_name}` }}</span
         >
         <span>--></span>
       </div>
+      <ng-template #upcoming>
+        <div class="footer footer--upcoming">
+          <span>{{ upcomingLabel(race.raceDate) }}</span>
+          <span class="lights" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </div>
+      </ng-template>
     </div>
   </div>
 </div>

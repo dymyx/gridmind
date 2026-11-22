@@ -84,6 +84,7 @@ export interface IRace {
   raceName: string;
   raceDate: string;
   status: string;
+  have_predict: boolean;
 
   winnerId: string | null;
   winner?: IDriver;

@@ -55,6 +55,11 @@
   &--incoming {
     pointer-events: none;
     opacity: 0.5;
+
+    &:nth-child(1 of .race--incoming) {
+      pointer-events: none;
+      opacity: 1;
+    }
   }
 
   &:hover {
@@ -73,12 +78,58 @@
   }
 
   &__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__round {
     font-family: var(--font-label);
     font-size: 12px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--color-primary);
   }
+
+  &__date {
+    font-family: var(--font-headline);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-tertiary);
+  }
+
+  &__predict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 4px 10px;
+    font-family: var(--font-label);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-neutral);
+    background: var(--color-tertiary);
+    border-radius: 6px;
+
+    &::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--color-primary);
+      border-radius: 50%;
+    }
+  }
+
 
   &__name {
     font-family: var(--font-headline);
@@ -100,6 +151,26 @@
     span:last-child {
       color: var(--color-primary);
       transition: transform 0.2s ease;
+    }
+  }
+
+  .footer--upcoming {
+    span:first-child {
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+  }
+
+  .lights {
+    display: inline-flex;
+    gap: 4px;
+
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      opacity: 0.25;
     }
   }
 }

@@ -7,6 +7,7 @@ import {
   ParseIntPipe,
   Post,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { AdminGuard } from '../auth/admin.guard.js';
@@ -25,6 +26,7 @@ export class RacesController {
 
   @Get('')
   findAllRacesNew(
+    @Req() req: { user: { sub: string } },
     @Query('race_id') race_id?: string,
     @Query('order', new ParseEnumPipe(['asc', 'desc'], { optional: true }))
     order?: 'asc' | 'desc',
@@ -40,6 +42,7 @@ export class RacesController {
     year?: number,
   ) {
     return this.racesService.getRaces(
+      req.user.sub,
       race_id,
       order,
       count,

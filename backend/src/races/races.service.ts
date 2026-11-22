@@ -21,6 +21,7 @@ export class RacesService {
    * @returns - массив гонок
    */
   async getRaces(
+    user_id: string,
     race_id?: string,
     order: 'asc' | 'desc' = 'asc',
     count?: number,
@@ -42,6 +43,10 @@ export class RacesService {
       },
       include: {
         circuit: circuit,
+        predictions: {
+          where: { user_id },
+          select: { id: true },
+        },
         qualifyings: qualifying
           ? {
               orderBy: { position: 'asc' },
@@ -56,24 +61,28 @@ export class RacesService {
     });
 
     return Promise.all(
-      races.map(async ({ winnerId, qualifyings, _count, ...rest }) => {
-        const pole = qualifyings?.find((quali) => quali.position === 1);
+      races.map(
+        async ({ winnerId, qualifyings, predictions, _count, ...rest }) => {
+          const pole = qualifyings?.find((quali) => quali.position === 1);
 
-        return {
-          ...rest,
-          winnerId,
-          winner: winnerId
-            ? await this.dictService.getDriverByID(winnerId)
-            : null,
-          ...(pole && {
-            poleID: pole.id,
-            pole_winner: await this.dictService.getDriverByID(pole.driver_id),
-            pole_time: pole.time,
-          }),
-          predidctions_count: _count.predictions,
-          ...(qualifyings && { qualifyings }),
-        };
-      }),
+          return {
+            ...rest,
+            winnerId,
+            winner: winnerId
+              ? await this.dictService.getDriverByID(winnerId)
+              : null,
+            ...(pole && {
+              poleID: pole.id,
+              pole_winner: await this.dictService.getDriverByID(pole.driver_id),
+              pole_time: pole.time,
+            }),
+            predictions,
+            have_predict: Boolean(predictions.length),
+            predidctions_count: _count.predictions,
+            ...(qualifyings && { qualifyings }),
+          };
+        },
+      ),
     );
   }
   async getRaceResult(race_id?: string, quali: boolean = false) {
