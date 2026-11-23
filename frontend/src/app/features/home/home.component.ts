@@ -38,7 +38,7 @@ export class HomeComponent implements OnInit {
   public countdown$?: Observable<any>;
 
   public mode: StandingMode = 'drivers';
-  public tableColumns = this.columnsConfig[this.mode];
+  public tableColumns = this.buildColumns(this.columnsConfig[this.mode]);
   public tableData: (IDriverRow | ITeamRow | IUserRow)[] = [];
 
   private drivers: IDriverRow[] = [];
@@ -121,6 +121,7 @@ export class HomeComponent implements OnInit {
       team: row.team?.name,
       points: row.points,
       wins: row.wins,
+      trend: row.trend,
     }));
   }
 
@@ -131,6 +132,7 @@ export class HomeComponent implements OnInit {
       team: row.team?.name,
       points: row.points,
       wins: row.wins,
+      trend: row.trend,
     }));
   }
 
@@ -141,14 +143,43 @@ export class HomeComponent implements OnInit {
       points: row.points,
       predictions: row.predictions,
       correct: row.correct,
+      trend: row.trend,
     }));
   }
 
   public switchFilter(mode: StandingMode) {
     this.mode = mode;
-    this.tableColumns = this.columnsConfig[mode];
+    this.tableColumns = this.buildColumns(this.columnsConfig[mode]);
     this.tableData =
       mode === 'drivers' ? this.drivers : mode === 'teams' ? this.teams : this.global;
+  }
+
+  private formatTrend(value: number | null | undefined): string {
+    if (value == null) return '-';
+    if (value > 0) return `▲ ${value}`;
+    if (value < 0) return `▼ ${Math.abs(value)}`;
+
+    return '=';
+  }
+
+  private buildColumns(columns: ColDef[]): ColDef[] {
+    return columns.map((column) => {
+      switch (column.field) {
+        case 'trend':
+          return {
+            ...column,
+            valueFormatter: (params) => this.formatTrend(params.value),
+            cellClassRules: {
+              'trend--up': (params) => params.value > 0,
+              'trend--down': (params) => params.value < 0,
+              'trend--same': (params) => params.value === 0,
+              'trend--none': (params) => params.value == null,
+            },
+          };
+        default:
+          return column;
+      }
+    });
   }
 
   private buildDialogData(race: IRace): Observable<any> {

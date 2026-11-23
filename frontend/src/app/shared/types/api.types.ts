@@ -48,6 +48,7 @@ export interface IDriverStanding {
   driver_id: string;
   team_id: string;
   points: number;
+  trend: number;
   wins: number;
   position: number;
   driver: IDriver;
@@ -58,6 +59,7 @@ export interface ITeamStanding {
   season_id: string;
   team_id: string;
   points: number;
+  trend: number;
   wins: number;
   position: number;
   team: ITeam;
@@ -70,6 +72,7 @@ export interface IUsersGlobalStanding {
   correct: number;
   number: number;
   username: string;
+  trend: number;
 }
 
 export interface IUserSeasonStanding extends IUsersGlobalStanding {

@@ -83,3 +83,16 @@ a {
     }
   }
 }
+
+.trend--up { color: #1f9d55; }
+.trend--down { color: var(--color-primary); }
+.trend--same,
+.trend--none { color: var(--color-muted); }
+
+.trend--up,
+.trend--down,
+.trend--same,
+.trend--none {
+  font-family: var(--font-label);
+  font-weight: 600;
+}

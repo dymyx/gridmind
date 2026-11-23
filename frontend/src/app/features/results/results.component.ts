@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import type { ColDef } from 'ag-grid-community';
 import { forkJoin, Subject } from 'rxjs';
 import { IRace, IUserSeasonStanding } from '../../shared/types/api.types';
 import { ResultService } from './result.service';
@@ -22,7 +23,7 @@ export class ResultsComponent implements OnInit {
   public upcomingRace: IRace | null = null;
   public globalStanding: IUserSeasonStanding[] = [];
 
-  public tableColumns = tableConfig.global;
+  public tableColumns = this.buildColumns(tableConfig.global);
 
   constructor(
     private resultService: ResultService,
@@ -44,6 +45,34 @@ export class ResultsComponent implements OnInit {
       this.lastRaces = lastRaces ?? [];
       this.upcomingRace = upcomingRace ?? null;
       this.globalStanding = global ?? [];
+    });
+  }
+
+  private formatTrend(value: number | null | undefined): string {
+    if (value == null) return '-';
+    if (value > 0) return `▲ ${value}`;
+    if (value < 0) return `▼ ${Math.abs(value)}`;
+
+    return '=';
+  }
+
+  private buildColumns(columns: ColDef[]): ColDef[] {
+    return columns.map((column) => {
+      switch (column.field) {
+        case 'trend':
+          return {
+            ...column,
+            valueFormatter: (params) => this.formatTrend(params.value),
+            cellClassRules: {
+              'trend--up': (params) => params.value > 0,
+              'trend--down': (params) => params.value < 0,
+              'trend--same': (params) => params.value === 0,
+              'trend--none': (params) => params.value == null,
+            },
+          };
+        default:
+          return column;
+      }
     });
   }
 

@@ -13,8 +13,8 @@
       "headerName": "Predictions"
     },
     {
-      "field": "delta",
-      "headerName": "Delta"
+      "field": "trend",
+      "headerName": "Trend"
     }
   ]
 }
