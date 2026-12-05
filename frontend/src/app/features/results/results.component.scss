@@ -22,6 +22,38 @@
   }
 }
 
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+
+  &__label {
+    font-family: var(--font-label);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  &__value {
+    font-family: var(--font-headline);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-tertiary);
+  }
+}
+
 .left-side {
   display: flex;
   flex-direction: column;
@@ -31,7 +63,7 @@
 
 .leaderboard {
   min-height: 320px;
-  padding: 16px;
+  padding: 0px 16px;
   background: #ffffff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);

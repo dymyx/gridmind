@@ -11,7 +11,10 @@ export class TableComponent {
   @Input() rowData: any[] = [];
   @Input() columns: ColDef[] = [];
   @Input() viewNumber: boolean = false;
-  public defaultColDef = { sortable: true, filter: true, resizable: true, flex: 1 };
+  @Input() getRowStyle?: (params: any) => any; //правило покраски
+
+  public defaultColDef = { sortable: true, filter: false, resizable: true, flex: 1 };
+
   public gridOptions: GridOptions = {
     localeText: { noRowsToShow: 'Telemetry lost is Sector 3...' },
   };

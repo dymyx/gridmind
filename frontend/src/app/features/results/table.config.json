@@ -5,16 +5,16 @@
       "headerName": "Username"
     },
     {
-      "field": "points",
-      "headerName": "Points"
-    },
-    {
       "field": "predictions",
       "headerName": "Predictions"
     },
     {
       "field": "trend",
       "headerName": "Trend"
+    },
+    {
+      "field": "points",
+      "headerName": "Points"
     }
   ]
 }

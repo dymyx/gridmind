@@ -1,13 +1,22 @@
 <div class="title">
   <div class="filter"></div>
-  <h2>Season Perfomance</h2>
+  <h2>Season Performance</h2>
 </div>
+
 <div class="left-side">
+  <div class="cards" *ngIf="stats.length">
+    <div class="card" *ngFor="let stat of stats">
+      <h2 class="card__label">{{ stat.label }}</h2>
+      <span class="card__value">{{ stat.value }}</span>
+    </div>
+  </div>
   <div class="leaderboard">
-    <app-table [rowData]="globalStanding" [columns]="tableColumns"></app-table>
+    <h2>User Data</h2>
+    <app-table [rowData]="globalStanding" [columns]="tableColumns" [getRowStyle]="hightlightRow"></app-table>
   </div>
 </div>
 <div class="right-side">
+  <h2>Last Races</h2>
   <div class="recent-grand-prix" *ngFor="let grand_prix of lastRaces">
     <div class="grand-prix" (click)="onClickGrandPrix(grand_prix.id)">
       <div class="grand-prix__title">
@@ -15,14 +24,22 @@
         <span class="grand-prix__status">{{ grand_prix.status }}</span>
       </div>
       <div class="grand-prix__body">
-        <span class="grand-prix__winner"
-          >Winner: {{ `${grand_prix.winner?.first_name} ${grand_prix.winner?.last_name}` }}</span
+        <span class="grand-prix__winner" *ngIf="grand_prix.winner; else no_winner"
+          >Winner: {{ `${grand_prix.winner.first_name} ${grand_prix.winner.last_name}` }}</span
         >
-        <span class="grand-prix__pole"
+        <ng-template #no_winner>
+          Winner: {{SomeInfoText}}
+        </ng-template>
+        <span class="grand-prix__pole" *ngIf="grand_prix.pole_winner; else no_pole"
           >Pole:
-          {{ `${grand_prix.pole_winner?.first_name} ${grand_prix.pole_winner?.last_name}` }}</span
+          {{ `${grand_prix.pole_winner.first_name} ${grand_prix.pole_winner.last_name}` }}</span
         >
-        <span class="grand-prix__pole-time">Time: {{ grand_prix.pole_time }}</span>
+        <ng-template #no_pole>
+          <span class="grand-prix__pole">
+            Pole: {{SomeInfoText}}
+          </span>
+        </ng-template>
+        <span class="grand-prix__pole-time" *ngIf="grand_prix.pole_time">Time: {{ grand_prix.pole_time }}</span>
       </div>
     </div>
   </div>

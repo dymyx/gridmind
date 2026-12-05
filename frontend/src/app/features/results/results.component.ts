@@ -1,13 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import type { ColDef } from 'ag-grid-community';
-import { forkJoin, Subject } from 'rxjs';
+import { forkJoin } from 'rxjs';
 import { IRace, IUserSeasonStanding } from '../../shared/types/api.types';
 import { ResultService } from './result.service';
 
 import { Router } from '@angular/router';
 import { DictService } from '../../services/dict.service';
-import { RacesService } from '../../services/races.service';
+import { ProfileService } from '../profile/profile.service';
 import tableConfig from './table.config.json';
+
+interface IStatCard {
+  label: string;
+  value: string | number;
+}
 
 @Component({
   selector: 'app-results',
@@ -16,19 +21,30 @@ import tableConfig from './table.config.json';
   styleUrl: './results.component.scss',
 })
 export class ResultsComponent implements OnInit {
-  private destroy$ = new Subject<void>();
   public loading: boolean = false;
 
   public lastRaces: IRace[] = [];
-  public upcomingRace: IRace | null = null;
   public globalStanding: IUserSeasonStanding[] = [];
 
   public tableColumns = this.buildColumns(tableConfig.global);
 
+  public stats: IStatCard[] = [];
+  private currentUser: any;
+
+  private readonly phrases = [
+    'we... we are checking...',
+    'tu tu tu...',
+    'extraxt data...',
+    'GP2 Engine! GP2!...',
+    'sbinnala...',
+    'smooth operator...',
+    'copy, we are looking',
+  ];
+
   constructor(
     private resultService: ResultService,
-    private racesService: RacesService,
     private dictService: DictService,
+    private profileService: ProfileService,
     private router: Router,
   ) {}
 
@@ -36,15 +52,42 @@ export class ResultsComponent implements OnInit {
     this.loadData();
   }
 
+  private buildStats(standing: IUserSeasonStanding[], userId: string | undefined): IStatCard[] {
+    const row = standing.find((res) => res.user_id === userId);
+
+    if (!row) return [];
+
+    return [
+      {
+        label: 'Your scores',
+        value: row.points,
+      },
+      {
+        label: 'Position',
+        value: row.number,
+      },
+      {
+        label: 'Accuracy',
+        value: row.predictions ? `${Math.round((row.correct / row.predictions) * 100)}%` : '-',
+      },
+      {
+        label: 'Streak',
+        value: '-',
+      },
+    ];
+  }
+
   private loadData() {
     forkJoin({
       lastRaces: this.resultService.getLastRaces(),
-      upcomingRace: this.racesService.getUpcomingRace(),
       global: this.dictService.getSeasonUserStanding(),
-    }).subscribe(({ lastRaces, upcomingRace, global }) => {
+      user: this.profileService.getProfile(),
+    }).subscribe(({ lastRaces, global, user }) => {
       this.lastRaces = lastRaces ?? [];
-      this.upcomingRace = upcomingRace ?? null;
       this.globalStanding = global ?? [];
+
+      this.currentUser = user;
+      this.stats = this.buildStats(global, user?.id);
     });
   }
 
@@ -76,7 +119,31 @@ export class ResultsComponent implements OnInit {
     });
   }
 
+  get SomeInfoText() {
+    return this.phrases[Math.floor(Math.random() * this.phrases.length)];
+  }
+
   public onClickGrandPrix(id: string) {
     this.router.navigate(['/schedule', id]);
   }
+
+  hightlightRow = (params: any) => {
+    if (params.data.number === 1) {
+      return { background: '#FFE58A' };
+    }
+
+    if (params.data.number === 2) {
+      return { background: '#DCE1E8' };
+    }
+
+    if (params.data.number === 3) {
+      return { background: '#F2C6A0' };
+    }
+
+    if (params.data.username === this.currentUser.username) {
+      return { background: '#FADBD8' };
+    }
+
+    return undefined;
+  };
 }
