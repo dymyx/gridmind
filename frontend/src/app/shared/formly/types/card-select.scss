@@ -6,9 +6,11 @@
 .label {
   display: block;
   margin-bottom: 0.625rem;
-  font-size: 0.875rem;
   font-weight: 500;
-  color: #374151;
+
+  font-family: var(--font-headline);
+  font-size: 20px;
+  color: var(--color-tertiary)
 }
 
 .req {
@@ -27,7 +29,7 @@
 
 .card {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -70,10 +72,31 @@
     background: color-mix(in srgb, var(--color-primary), white 93%);
     box-shadow: 0 0 0 1px var(--color-primary);
   }
+
+  &--view {
+    pointer-events: none;
+  }
+}
+
+.card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .error {
   margin-top: 0.5rem;
   font-size: 0.8rem;
   color: #dc2626;
+}
+
+.card .helmet {
+  --helmet-size: 24px;   // размер шлема на карточке
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    object-fit: contain;
+  }
 }

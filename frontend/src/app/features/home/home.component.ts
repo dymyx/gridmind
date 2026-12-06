@@ -1,11 +1,11 @@
-import { Dialog } from '@angular/cdk/dialog';
-import { Component, OnInit } from '@angular/core';
-import type { ColDef } from 'ag-grid-community';
-import { EMPTY, filter, finalize, forkJoin, map, Observable, of, switchMap } from 'rxjs';
-import { DictService } from '../../services/dict.service';
-import { PredictionsService } from '../../services/predictions.service';
-import { RacesService } from '../../services/races.service';
-import { PredictDialogComponent } from '../../shared/dialogs/predict/predict.component';
+import { Dialog } from '@angular/cdk/dialog'
+import { Component, OnInit } from '@angular/core'
+import type { ColDef } from 'ag-grid-community'
+import { EMPTY, filter, finalize, forkJoin, map, Observable, of, switchMap } from 'rxjs'
+import { DictService } from '../../services/dict.service'
+import { PredictionsService } from '../../services/predictions.service'
+import { RacesService } from '../../services/races.service'
+import { PredictDialogComponent } from '../../shared/dialogs/predict.component'
 import {
   IDriver,
   IDriverStanding,
@@ -14,10 +14,10 @@ import {
   ITeamStanding,
   IUserPrediction,
   IUsersGlobalStanding,
-} from '../../shared/types/api.types';
-import { PredictMode } from '../../shared/types/base.types';
-import { IDriverRow, ITeamRow, IUserRow } from '../../shared/types/table.types';
-import tableConfig from './table.config.json';
+} from '../../shared/types/api.types'
+import { PredictMode } from '../../shared/types/base.types'
+import { IDriverRow, ITeamRow, IUserRow } from '../../shared/types/table.types'
+import tableConfig from './table.config.json'
 
 type StandingMode = 'drivers' | 'teams' | 'players';
 
@@ -94,7 +94,7 @@ export class HomeComponent implements OnInit {
     })
       .pipe(finalize(() => (this.loading = false)))
       .subscribe(({ drivers, teams, global, lastData, race }) => {
-        this.driversLists = drivers.map((row) => row.driver);
+        this.driversLists = drivers.map((row) => ({...row.driver, team: row.team}));
 
         this.drivers = this.buildFieldsDrivers(drivers);
         this.teams = this.buildFieldsTeams(teams);

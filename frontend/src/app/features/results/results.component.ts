@@ -1,13 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import type { ColDef } from 'ag-grid-community';
-import { forkJoin } from 'rxjs';
-import { IRace, IUserSeasonStanding } from '../../shared/types/api.types';
-import { ResultService } from './result.service';
+import { Component, OnInit } from '@angular/core'
+import { themeQuartz, type ColDef } from 'ag-grid-community'
+import { finalize, forkJoin } from 'rxjs'
+import { IRace, IUserSeasonStanding } from '../../shared/types/api.types'
+import { ResultService } from './result.service'
 
-import { Router } from '@angular/router';
-import { DictService } from '../../services/dict.service';
-import { ProfileService } from '../profile/profile.service';
-import tableConfig from './table.config.json';
+import { Router } from '@angular/router'
+import { DictService } from '../../services/dict.service'
+import { ProfileService } from '../profile/profile.service'
+import tableConfig from './table.config.json'
 
 interface IStatCard {
   label: string;
@@ -31,6 +31,8 @@ export class ResultsComponent implements OnInit {
   public stats: IStatCard[] = [];
   private currentUser: any;
 
+  public infoText: string = '';
+
   private readonly phrases = [
     'we... we are checking...',
     'tu tu tu...',
@@ -40,6 +42,10 @@ export class ResultsComponent implements OnInit {
     'smooth operator...',
     'copy, we are looking',
   ];
+
+  public readonly customThemeTable = themeQuartz.withParams({
+    wrapperBorder: false, // выкл внешнюю обводку
+  });
 
   constructor(
     private resultService: ResultService,
@@ -78,11 +84,16 @@ export class ResultsComponent implements OnInit {
   }
 
   private loadData() {
+    this.infoText = this.randomInfoText();
+    this.loading = true;
+
     forkJoin({
       lastRaces: this.resultService.getLastRaces(),
       global: this.dictService.getSeasonUserStanding(),
       user: this.profileService.getProfile(),
-    }).subscribe(({ lastRaces, global, user }) => {
+    })
+    .pipe(finalize(() => this.loading = false))
+    .subscribe(({ lastRaces, global, user }) => {
       this.lastRaces = lastRaces ?? [];
       this.globalStanding = global ?? [];
 
@@ -119,7 +130,7 @@ export class ResultsComponent implements OnInit {
     });
   }
 
-  get SomeInfoText() {
+  private randomInfoText() {
     return this.phrases[Math.floor(Math.random() * this.phrases.length)];
   }
 

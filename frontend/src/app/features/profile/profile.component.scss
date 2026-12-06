@@ -24,6 +24,9 @@
   border-radius: var(--radius);
 
   &__avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     flex-shrink: 0;
     width: 80px;
     height: 80px;

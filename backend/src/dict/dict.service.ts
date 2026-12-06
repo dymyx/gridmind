@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service.js';
+import { Injectable } from '@nestjs/common'
+import { PrismaService } from '../prisma/prisma.service.js'
 
 @Injectable()
 export class DictService {
@@ -39,8 +39,27 @@ export class DictService {
    * Метод для получения всех пилотов
    * @returns
    */
-  getAllDrivers() {
-    return this.prisma.driver.findMany();
+  async getAllDrivers() {
+    const drivers = await this.prisma.driver.findMany({
+    include: {
+      driverStandings: {
+        orderBy: { season: { year: 'desc' } },
+        take: 1,
+        include: { team: {
+          select: {
+            id: true,
+            name: true,
+            color: true
+          }}
+        },
+      },
+    },
+  });
+
+  return drivers.map(({ driverStandings, ...driver }) => ({
+    ...driver,
+    team: driverStandings[0]?.team ?? null,
+  }));
   }
 
   /**

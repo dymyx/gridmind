@@ -105,6 +105,7 @@ export class AuthComponent implements OnInit {
         },
       ],
     },
+    // step 2: fav driver
     {
       key: 'favoriteDriverId',
       type: 'card-select',
@@ -114,6 +115,7 @@ export class AuthComponent implements OnInit {
         options: [],
       },
     },
+    // step 3: fav team
     {
       key: 'favoriteTeamId',
       type: 'card-select',

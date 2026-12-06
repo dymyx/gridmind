@@ -96,3 +96,23 @@ a {
   font-family: var(--font-label);
   font-weight: 600;
 }
+
+.helmet {
+  position: relative;
+  width: var(--helmet-size, 52px);
+  aspect-ratio: 610 / 495;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--helmet-color);
+    mask: url('/assets/helmet-shell.svg') center / contain no-repeat;
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+}

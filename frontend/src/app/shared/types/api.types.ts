@@ -31,6 +31,12 @@ export interface IDriver {
   birth_date: Date;
   image_url: string;
 
+  team: {
+    id: string,
+    name: string,
+    color: string
+  } | null;
+
   standing?: IDriverStanding;
 }
 

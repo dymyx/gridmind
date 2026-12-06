@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import type { ColDef, GridOptions } from 'ag-grid-community';
+import { Component, Input } from '@angular/core'
+import { ColDef, GridOptions, Theme, themeQuartz } from 'ag-grid-community'
 
 @Component({
   selector: 'app-table',
@@ -12,6 +12,7 @@ export class TableComponent {
   @Input() columns: ColDef[] = [];
   @Input() viewNumber: boolean = false;
   @Input() getRowStyle?: (params: any) => any; //правило покраски
+  @Input() theme: Theme = themeQuartz;
 
   public defaultColDef = { sortable: true, filter: false, resizable: true, flex: 1 };
 

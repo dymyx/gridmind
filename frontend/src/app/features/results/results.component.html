@@ -12,7 +12,7 @@
   </div>
   <div class="leaderboard">
     <h2>User Data</h2>
-    <app-table [rowData]="globalStanding" [columns]="tableColumns" [getRowStyle]="hightlightRow"></app-table>
+    <app-table [rowData]="globalStanding" [columns]="tableColumns" [getRowStyle]="hightlightRow" [theme]="customThemeTable"></app-table>
   </div>
 </div>
 <div class="right-side">
@@ -28,7 +28,7 @@
           >Winner: {{ `${grand_prix.winner.first_name} ${grand_prix.winner.last_name}` }}</span
         >
         <ng-template #no_winner>
-          Winner: {{SomeInfoText}}
+          Winner: {{infoText}}
         </ng-template>
         <span class="grand-prix__pole" *ngIf="grand_prix.pole_winner; else no_pole"
           >Pole:
@@ -36,7 +36,7 @@
         >
         <ng-template #no_pole>
           <span class="grand-prix__pole">
-            Pole: {{SomeInfoText}}
+            Pole: {{infoText}}
           </span>
         </ng-template>
         <span class="grand-prix__pole-time" *ngIf="grand_prix.pole_time">Time: {{ grand_prix.pole_time }}</span>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 140 610 495" width="610" height="495">
+  <defs>
+    <clipPath id="shell-clip">
+      <path d="M438 152 C580 150 690 250 688 390 C688 470 676 540 662 572 C657 584 650 590 640 592 C560 598 420 600 300 608 C220 614 165 620 138 624 C112 600 102 535 114 478 C122 420 140 350 175 290 C220 210 320 152 438 152 Z" />
+    </clipPath>
+    <linearGradient id="visor-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a3446" />
+      <stop offset=".45" stop-color="#0d121c" />
+      <stop offset="1" stop-color="#05070b" />
+    </linearGradient>
+    <linearGradient id="plate-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b5563" />
+      <stop offset="1" stop-color="#1f2937" />
+    </linearGradient>
+  </defs>
+
+
+  <g clip-path="url(#shell-clip)">
+
+    <path fill="#fff" fill-opacity=".18" d="M170 300 C225 205 335 162 450 164 C565 166 645 232 676 318 C610 238 525 204 440 204 C325 204 232 244 170 300 Z" />
+    <path fill="#fff" fill-opacity=".12" d="M470 180 C560 190 625 240 655 300 C600 250 540 222 470 212 Z" />
+
+    <path fill="#000" fill-opacity=".22" d="M612 180 C700 270 700 470 618 640 L760 640 L760 180 Z" />
+
+    <path fill="#000" fill-opacity=".14" d="M90 545 C300 535 500 522 720 500 L720 700 L90 700 Z" />
+
+    <path fill="none" stroke="#000" stroke-opacity=".28" stroke-width="4" stroke-linecap="round" d="M118 500 C200 486 290 476 380 470 C440 466 490 470 530 480" />
+    <path fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round" d="M120 506 C200 492 290 482 380 476 C440 472 490 476 530 486" />
+
+    <path fill="#0b0f17" d="M90 598 C250 588 460 574 720 548 L720 700 L90 700 Z" />
+    <path fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="3" d="M90 598 C250 588 460 574 720 548" />
+  </g>
+
+
+  <path fill="#000" fill-opacity=".35" d="M166 296 C260 282 372 284 458 306 C474 340 472 380 456 410 C356 428 242 450 116 484 C108 444 124 368 166 296 Z" />
+  <path fill="url(#visor-grad)" d="M172 302 C262 290 370 292 452 312 C466 342 464 378 450 404 C352 420 240 442 122 476 C116 440 132 370 172 302 Z" />
+  <path fill="#fff" fill-opacity=".22" d="M178 312 C262 300 360 302 440 320 L444 336 C360 320 262 320 172 332 Z" />
+  <path fill="#fff" fill-opacity=".12" d="M250 330 L300 326 L232 436 L182 448 Z" />
+  <path fill="#fff" fill-opacity=".08" d="M318 324 L340 322 L276 426 L254 431 Z" />
+
+
+  <rect fill="url(#plate-grad)" x="418" y="318" width="70" height="100" rx="28" transform="rotate(-12 453 368)" />
+  <circle fill="#0b0f17" cx="446" cy="346" r="11" />
+  <circle fill="#0b0f17" cx="462" cy="388" r="11" />
+  <circle fill="#9ca3af" cx="446" cy="346" r="4" />
+  <circle fill="#9ca3af" cx="462" cy="388" r="4" />
+  <circle fill="#000" fill-opacity=".45" cx="522" cy="442" r="8" />
+  <circle fill="#fff" fill-opacity=".25" cx="520" cy="440" r="3" />
+
+
+  <g fill="#0b0f17">
+    <path d="M150 530 C175 520 215 516 245 518 L242 532 C212 532 178 536 154 546 Z" />
+    <path d="M150 568 C170 560 195 556 215 556 L213 568 C195 570 172 574 154 582 Z" />
+  </g>
+</svg>
